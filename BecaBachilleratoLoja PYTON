@@ -1,0 +1,30 @@
+# Sistema de Beca para Bachillerato de Loja
+# Entrada de datos
+promedio = float(input("Promedio (0-10): "))
+asistencia = float(input("Asistencia (%): "))
+nivel = int(input("Nivel (1=Bajo, 2=Medio, 3=Alto): "))
+
+beca = 0  # Inicializar
+
+# Estructura selectiva anidada
+if promedio >= 9.0 and asistencia >= 95:
+    if nivel == 1:
+        beca = 100
+    elif nivel == 2:
+        beca = 70
+    elif nivel == 3:
+        beca = 40
+elif promedio >= 8.0 and asistencia >= 85:
+    if nivel <= 2:
+        beca = 50
+    else:
+        beca = 20
+elif promedio >= 7.0 and asistencia >= 75 and nivel == 1:
+    beca = 25
+
+# Salida
+print(f"Porcentaje de beca: {beca}%")
+if beca > 0:
+    print("¡Felicitaciones! Sigue esforzándote.")
+else:
+    print("Puedes mejorar para optar a una beca.")
