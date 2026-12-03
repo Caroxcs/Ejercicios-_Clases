@@ -1,0 +1,21 @@
+# Tarifario de Transporte Urbano Loja
+edad = int(input("Edad: "))
+estudiante = input("¿Es estudiante? (S/N): ").upper()
+hora_pico = input("¿Hora pico? (S/N): ").upper()
+tarifa_base = 0.35  # Tarifa base
+
+# Lógica anidada
+if edad < 5 or edad >= 65:
+    tarifa_final = 0
+elif estudiante == "S":
+    if hora_pico == "S":
+        tarifa_final = tarifa_base * 0.70  # 30% descuento
+    else:
+        tarifa_final = tarifa_base * 0.50  # 50% descuento
+else:
+    if hora_pico == "S":
+        tarifa_final = tarifa_base * 1.10  # +10%
+    else:
+        tarifa_final = tarifa_base
+
+print(f"Tarifa a pagar: ${tarifa_final:.2f}")
