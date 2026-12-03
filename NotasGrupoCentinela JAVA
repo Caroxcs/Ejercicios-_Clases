@@ -1,0 +1,41 @@
+// Procesamiento de Notas de un Grupo (centinela -1)
+import java.util.Scanner;
+
+public class NotasGrupo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        double suma = 0;
+        int total = 0, aprobados = 0, recuperacion = 0;
+
+        System.out.print("Ingrese nota (0-10, -1 para terminar): ");
+        double nota = sc.nextDouble();
+
+        while (nota != -1) {
+            if (nota >= 0 && nota <= 10) {
+                suma += nota;
+                total++;
+                if (nota >= 7) {
+                    aprobados++;
+                } else if (nota >= 5) {
+                    recuperacion++;
+                }
+            } else {
+                System.out.println("Nota inválida, ignorada");
+            }
+            System.out.print("Ingrese nota (0-10, -1 para terminar): ");
+            nota = sc.nextDouble();
+        }
+
+        if (total > 0) {
+            System.out.printf("Promedio: %.2f\n", suma / total);
+            System.out.println("Total estudiantes: " + total);
+            System.out.println("Aprobados: " + aprobados);
+            System.out.println("Necesitan recuperación: " + recuperacion);
+        } else {
+            System.out.println("No se ingresaron notas válidas");
+        }
+
+        sc.close();
+    }
+}
