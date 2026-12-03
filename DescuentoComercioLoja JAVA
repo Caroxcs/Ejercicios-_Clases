@@ -1,0 +1,48 @@
+// Descuentos en Comercio Local de Loja
+import java.util.Scanner;
+
+public class DescuentoComercio {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Categoría (1=Elec, 2=Ropa, 3=Alim): ");
+        int categoria = sc.nextInt();
+        System.out.print("Cantidad: ");
+        int cantidad = sc.nextInt();
+        System.out.print("Precio unitario: ");
+        double precio = sc.nextDouble();
+        System.out.print("¿Tiene membresía? (S/N): ");
+        String membresia = sc.next();
+
+        double subtotal = cantidad * precio;
+        double descuento = 0.0;
+
+        // Descuento por categoría
+        if (categoria == 1 && cantidad >= 5) {
+            descuento = subtotal * 0.08;
+        } else if (categoria == 2 && cantidad >= 3) {
+            descuento = subtotal * 0.12;
+        } else if (categoria == 3) {
+            descuento = subtotal * 0.05;
+        }
+
+        // Descuento por membresía
+        if (membresia.equalsIgnoreCase("S")) {
+            descuento += subtotal * 0.05;
+        }
+
+        double total = subtotal - descuento;
+
+        // Descuento extra por monto
+        if (total > 100) {
+            descuento += total * 0.03;
+            total = subtotal - descuento;
+        }
+
+        System.out.printf("Subtotal: $%.2f\n", subtotal);
+        System.out.printf("Descuento total: $%.2f\n", descuento);
+        System.out.printf("Total a pagar: $%.2f\n", total);
+
+        sc.close();
+    }
+}
