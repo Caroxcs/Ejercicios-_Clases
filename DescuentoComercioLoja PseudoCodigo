@@ -1,0 +1,50 @@
+Algoritmo DescuentoComercioLoja
+	// Variables
+	Definir categoria, cantidad Como Entero
+	Definir precio, subtotal, descuento, total Como Real
+	Definir membresia Como Caracter
+	
+	// Entrada
+	Escribir "Categoría (1=Elec, 2=Ropa, 3=Alim): "
+	Leer categoria
+	Escribir "Cantidad: "
+	Leer cantidad
+	Escribir "Precio unitario: "
+	Leer precio
+	Escribir "¿Tiene membresía? (S/N): "
+	Leer membresia
+	
+	subtotal <- cantidad * precio
+	descuento <- 0 // Inicializar
+	
+	// Descuento por categoría (selectiva)
+	Si categoria = 1 Y cantidad >= 5 Entonces
+		descuento <- subtotal * 0.08
+	SiNo
+		Si categoria = 2 Y cantidad >= 3 Entonces
+			descuento <- subtotal * 0.12
+		SiNo
+			Si categoria = 3 Entonces
+				descuento <- subtotal * 0.05
+			FinSi
+		FinSi
+	FinSi
+	
+	// Descuento adicional por membresía
+	Si membresia = "S" O membresia = "s" Entonces
+		descuento <- descuento + subtotal * 0.05
+	FinSi
+	
+	total <- subtotal - descuento
+	
+	// Descuento extra por monto alto
+	Si total > 100 Entonces
+		descuento <- descuento + total * 0.03
+		total <- subtotal - descuento
+	FinSi
+	
+	// Salida
+	Escribir "Subtotal: $", subtotal
+	Escribir "Descuento total: $", descuento
+	Escribir "Total a pagar: $", total
+FinAlgoritmo
