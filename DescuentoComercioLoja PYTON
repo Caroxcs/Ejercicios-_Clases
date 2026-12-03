@@ -1,0 +1,31 @@
+# Descuentos en Comercio Local de Loja
+categoria = int(input("Categoría (1=Elec, 2=Ropa, 3=Alim): "))
+cantidad = int(input("Cantidad: "))
+precio = float(input("Precio unitario: "))
+membresia = input("¿Tiene membresía? (S/N): ")
+
+subtotal = cantidad * precio
+descuento = 0.0  # Inicializar
+
+# Descuento por categoría
+if categoria == 1 and cantidad >= 5:
+    descuento = subtotal * 0.08
+elif categoria == 2 and cantidad >= 3:
+    descuento = subtotal * 0.12
+elif categoria == 3:
+    descuento = subtotal * 0.05
+
+# Descuento por membresía
+if membresia.upper() == "S":
+    descuento += subtotal * 0.05
+
+total = subtotal - descuento
+
+# Descuento extra por monto
+if total > 100:
+    descuento += total * 0.03
+    total = subtotal - descuento
+
+print(f"Subtotal: ${subtotal:.2f}")
+print(f"Descuento total: ${descuento:.2f}")
+print(f"Total a pagar: ${total:.2f}")
