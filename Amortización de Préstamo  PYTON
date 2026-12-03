@@ -1,0 +1,24 @@
+# Simulación de Amortización de Préstamo Estudiantil
+monto = float(input("Monto del préstamo: "))
+tasa = float(input("Tasa de interés mensual (%): "))
+cuota = float(input("Cuota mensual fija: "))
+
+saldo = monto
+meses = 0
+total_pagado = 0.0
+
+# Bucle while mientras haya deuda
+while saldo > 0:
+    interes = saldo * (tasa / 100)
+    if cuota <= interes:
+        print("Advertencia: cuota no cubre el interés")
+    saldo = saldo + interes - cuota
+    if saldo < 0:
+        saldo = 0
+    total_pagado += cuota
+    meses += 1
+
+# Salida
+print(f"Meses necesarios: {meses}")
+print(f"Total pagado: ${total_pagado:.2f}")
+print(f"Saldo final: ${saldo:.2f}")
