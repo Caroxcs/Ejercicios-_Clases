@@ -1,0 +1,47 @@
+// Sistema de Beca para Bachillerato de Loja
+import java.util.Scanner;
+
+public class BecaBachillerato {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        // Entrada de datos
+        System.out.print("Promedio (0-10): ");
+        double promedio = sc.nextDouble();
+        System.out.print("Asistencia (%): ");
+        double asistencia = sc.nextDouble();
+        System.out.print("Nivel (1=Bajo, 2=Medio, 3=Alto): ");
+        int nivel = sc.nextInt();
+
+        double beca = 0; // Inicializar
+
+        // Estructura selectiva anidada
+        if (promedio >= 9.0 && asistencia >= 95) {
+            if (nivel == 1) {
+                beca = 100;
+            } else if (nivel == 2) {
+                beca = 70;
+            } else if (nivel == 3) {
+                beca = 40;
+            }
+        } else if (promedio >= 8.0 && asistencia >= 85) {
+            if (nivel <= 2) {
+                beca = 50;
+            } else {
+                beca = 20;
+            }
+        } else if (promedio >= 7.0 && asistencia >= 75 && nivel == 1) {
+            beca = 25;
+        }
+
+        // Salida
+        System.out.println("Porcentaje de beca: " + beca + "%");
+        if (beca > 0) {
+            System.out.println("¡Felicitaciones! Sigue esforzándote.");
+        } else {
+            System.out.println("Puedes mejorar para optar a una beca.");
+        }
+
+        sc.close();
+    }
+}
