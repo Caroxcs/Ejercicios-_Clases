@@ -1,0 +1,39 @@
+// Simulación de Amortización de Préstamo Estudiantil
+import java.util.Scanner;
+
+public class AmortizacionPrestamo {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Monto del préstamo: ");
+        double monto = sc.nextDouble();
+        System.out.print("Tasa de interés mensual (%): ");
+        double tasa = sc.nextDouble();
+        System.out.print("Cuota mensual fija: ");
+        double cuota = sc.nextDouble();
+
+        double saldo = monto;
+        int meses = 0;
+        double totalPagado = 0.0;
+
+        // Bucle while mientras haya deuda
+        while (saldo > 0) {
+            double interes = saldo * (tasa / 100);
+            if (cuota <= interes) {
+                System.out.println("Advertencia: cuota no cubre el interés");
+            }
+            saldo = saldo + interes - cuota;
+            if (saldo < 0) {
+                saldo = 0;
+            }
+            totalPagado += cuota;
+            meses++;
+        }
+
+        System.out.println("Meses necesarios: " + meses);
+        System.out.printf("Total pagado: $%.2f%n", totalPagado);
+        System.out.printf("Saldo final: $%.2f%n", saldo);
+
+        sc.close();
+    }
+}
