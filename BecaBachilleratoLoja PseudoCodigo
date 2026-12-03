@@ -1,0 +1,50 @@
+Algoritmo BecaBachilleratoLoja
+	// Declaración de variables
+	Definir promedio, asistencia, beca Como Real
+	Definir nivel Como Entero
+	
+	// Entrada de datos
+	Escribir "Promedio (0-10): "
+	Leer promedio
+	Escribir "Asistencia (%): "
+	Leer asistencia
+	Escribir "Nivel (1=Bajo, 2=Medio, 3=Alto): "
+	Leer nivel
+	
+	beca <- 0 // Inicializar beca
+	
+	// Estructura selectiva anidada principal
+	Si promedio >= 9.0 Y asistencia >= 95 Entonces
+		Si nivel = 1 Entonces
+			beca <- 100
+		SiNo
+			Si nivel = 2 Entonces
+				beca <- 70
+			SiNo
+				Si nivel = 3 Entonces
+					beca <- 40
+				FinSi
+			FinSi
+		FinSi
+	SiNo
+		Si promedio >= 8.0 Y asistencia >= 85 Entonces
+			Si nivel <= 2 Entonces
+				beca <- 50
+			SiNo
+				beca <- 20
+			FinSi
+		SiNo
+			Si promedio >= 7.0 Y asistencia >= 75 Y nivel = 1 Entonces
+				beca <- 25
+			FinSi
+		FinSi
+	FinSi
+	
+	// Salida de resultados
+	Escribir "Porcentaje de beca: ", beca, "%"
+	Si beca > 0 Entonces
+		Escribir "¡Felicitaciones! Sigue esforzándote."
+	SiNo
+		Escribir "Puedes mejorar para optar a una beca."
+	FinSi
+FinAlgoritmo
