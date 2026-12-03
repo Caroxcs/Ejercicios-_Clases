@@ -1,0 +1,39 @@
+// Tarifario de Transporte Urbano Loja
+import java.util.Scanner;
+
+public class TarifarioTransporte {
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+
+        System.out.print("Edad: ");
+        int edad = sc.nextInt();
+        System.out.print("¿Es estudiante? (S/N): ");
+        String estudiante = sc.next().toUpperCase();
+        System.out.print("¿Hora pico? (S/N): ");
+        String horaPico = sc.next().toUpperCase();
+
+        double tarifaBase = 0.35;
+        double tarifaFinal;
+
+        // Lógica anidada
+        if (edad < 5 || edad >= 65) {
+            tarifaFinal = 0;
+        } else if (estudiante.equals("S")) {
+            if (horaPico.equals("S")) {
+                tarifaFinal = tarifaBase * 0.70; // 30% descuento
+            } else {
+                tarifaFinal = tarifaBase * 0.50; // 50% descuento
+            }
+        } else {
+            if (horaPico.equals("S")) {
+                tarifaFinal = tarifaBase * 1.10; // +10%
+            } else {
+                tarifaFinal = tarifaBase;
+            }
+        }
+
+        System.out.printf("Tarifa a pagar: $%.2f\n", tarifaFinal);
+
+        sc.close();
+    }
+}
