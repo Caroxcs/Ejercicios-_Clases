@@ -1,0 +1,42 @@
+Algoritmo AmortizacionPrestamo ()
+inicio
+	// Declaración de variables
+	Definir monto, tasa, cuota, saldo, interes, totalPagado Como Real
+	Definir meses Como Entero
+	
+	// Entrada
+	Escribir "Monto del préstamo: "
+	Leer monto
+	Escribir "Tasa de interés mensual (%): "
+	Leer tasa
+	Escribir "Cuota mensual fija: "
+	Leer cuota
+	
+	saldo <- monto
+	meses <- 0
+	totalPagado <- 0
+	
+	// Bucle while mientras haya deuda
+	Mientras saldo > 0 Hacer
+		interes <- saldo * (tasa / 100)
+		
+		Si cuota <= interes Entonces
+			Escribir "Advertencia: cuota no cubre el interés"
+			saldo <- saldo + interes - cuota
+		SiNo
+			saldo <- saldo + interes - cuota
+		FinSi
+		
+		Si saldo < 0 Entonces
+			saldo <- 0
+		FinSi
+		
+		totalPagado <- totalPagado + cuota
+		meses <- meses + 1
+	FinMientras
+	
+	// Salida
+	Escribir "Meses necesarios: ", meses
+	Escribir "Total pagado: $", totalPagado
+	Escribir "Saldo final: $", saldo
+FinAlgoritmo
