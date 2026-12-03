@@ -1,0 +1,38 @@
+Algoritmo TarifarioTransporteLoja
+	// Variables
+	Definir edad Como Entero
+	Definir estudiante, horaPico Como Caracter
+	Definir tarifaBase, tarifaFinal Como Real
+	
+	tarifaBase <- 0.35 // Tarifa base Loja
+	
+	// Entrada
+	Escribir "Edad: "
+	Leer edad
+	Escribir "¿Es estudiante? (S/N): "
+	Leer estudiante
+	Escribir "¿Hora pico? (S/N): "
+	Leer horaPico
+	
+	// Lógica anidada
+	Si edad < 5 O edad >= 65 Entonces
+		tarifaFinal <- 0
+	SiNo
+		Si estudiante = "S" O estudiante = "s" Entonces
+			Si horaPico = "S" O horaPico = "s" Entonces
+				tarifaFinal <- tarifaBase * 0.70 // 30% descuento
+			SiNo
+				tarifaFinal <- tarifaBase * 0.50 // 50% descuento
+			FinSi
+		SiNo
+			Si horaPico = "S" O horaPico = "s" Entonces
+				tarifaFinal <- tarifaBase * 1.10 // +10%
+			SiNo
+				tarifaFinal <- tarifaBase
+			FinSi
+		FinSi
+	FinSi
+	
+	// Salida
+	Escribir "Tarifa a pagar: $", tarifaFinal
+FinAlgoritmo
